@@ -3,6 +3,7 @@ package com.myenglishjourney.app.data.mapper
 import com.myenglishjourney.app.data.local.db.entity.CategoryEntity
 import com.myenglishjourney.app.data.local.db.entity.CollectionEntity
 import com.myenglishjourney.app.data.local.db.entity.DictionaryCacheEntity
+import com.myenglishjourney.app.data.local.db.entity.EntryRelationEntity
 import com.myenglishjourney.app.data.local.db.entity.EntryVocabularyEntity
 import com.myenglishjourney.app.data.local.db.entity.LearningSessionEntity
 import com.myenglishjourney.app.data.local.db.entity.TagEntity
@@ -12,7 +13,6 @@ import com.myenglishjourney.app.domain.model.Category
 import com.myenglishjourney.app.domain.model.DictionaryLookup
 import com.myenglishjourney.app.domain.model.Entry
 import com.myenglishjourney.app.domain.model.EntryRelation
-import com.myenglishjourney.app.domain.model.EntryType
 import com.myenglishjourney.app.domain.model.KnowledgeCollection
 import com.myenglishjourney.app.domain.model.LearningSession
 import com.myenglishjourney.app.domain.model.Tag
@@ -110,7 +110,7 @@ fun DictionaryCacheEntity.toDomain(): DictionaryLookup = DictionaryLookup(
     source = source
 )
 
-fun com.myenglishjourney.app.data.local.db.entity.EntryRelationEntity.toDomain(): EntryRelation = EntryRelation(
+fun EntryRelationEntity.toDomain(): EntryRelation = EntryRelation(
     id = id,
     fromEntryId = fromEntryId,
     toEntryId = toEntryId,
@@ -118,6 +118,3 @@ fun com.myenglishjourney.app.data.local.db.entity.EntryRelationEntity.toDomain()
     note = note,
     createdAt = createdAt
 )
-
-@Suppress("unused")
-private fun unusedEntryTypeReference(type: EntryType) = type.name
