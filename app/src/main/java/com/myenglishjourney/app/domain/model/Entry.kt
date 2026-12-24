@@ -28,6 +28,8 @@ data class Entry(
     val isBookmarked: Boolean = false,
     val createdAt: Long = 0L,
     val updatedAt: Long = 0L,
+    /** Last time the user opened this entry; null = never opened. */
+    val lastViewedAt: Long? = null,
     val tags: List<Tag> = emptyList(),
     val vocabulary: VocabularyDetails? = null,
     val reviewStatus: ReviewStatus? = null

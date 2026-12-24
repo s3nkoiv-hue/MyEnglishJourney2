@@ -89,6 +89,15 @@ class EntryMappersTest {
     }
 
     @Test
+    fun `entry overview maps lastViewedAt for continue exploring`() {
+        val viewed = entryEntity.copy(lastViewedAt = 900L)
+        val overview = EntryOverview(entry = viewed, category = null)
+
+        assertEquals(900L, overview.toDomain().lastViewedAt)
+        assertNull(EntryOverview(entry = entryEntity, category = null).toDomain().lastViewedAt)
+    }
+
+    @Test
     fun `entry with details maps tags, bookmark and review status`() {
         val details = EntryWithDetails(
             entry = entryEntity,

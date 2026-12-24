@@ -35,7 +35,8 @@ fun EntryOverview.toDomain(): Entry = Entry(
     sourceUrl = entry.sourceUrl,
     isFavorite = entry.isFavorite,
     createdAt = entry.createdAt,
-    updatedAt = entry.updatedAt
+    updatedAt = entry.updatedAt,
+    lastViewedAt = entry.lastViewedAt
 )
 
 /** Bare entry projection used for collection contents (no category join). */
@@ -48,7 +49,8 @@ fun EntryEntity.toDomainEntry(): Entry = Entry(
     sourceUrl = sourceUrl,
     isFavorite = isFavorite,
     createdAt = createdAt,
-    updatedAt = updatedAt
+    updatedAt = updatedAt,
+    lastViewedAt = lastViewedAt
 )
 
 fun EntryWithDetails.toDomain(): Entry = Entry(
@@ -63,6 +65,7 @@ fun EntryWithDetails.toDomain(): Entry = Entry(
     isBookmarked = bookmark != null,
     createdAt = entry.createdAt,
     updatedAt = entry.updatedAt,
+    lastViewedAt = entry.lastViewedAt,
     tags = tags.map { it.toDomain() },
     vocabulary = vocabulary?.toDomain(),
     reviewStatus = reviewStatus?.status

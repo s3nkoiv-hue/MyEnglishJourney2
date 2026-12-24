@@ -26,6 +26,9 @@ class TaxonomyRepositoryImpl(
 
     override fun observeCategoryCount(): Flow<Int> = taxonomyDao.observeCategoryCount()
 
+    override fun observeCategoryCounts(): Flow<Map<Long, Int>> =
+        taxonomyDao.observeCategoryCounts().map { list -> list.associate { it.id to it.count } }
+
     override fun observeTags(): Flow<List<Tag>> =
         taxonomyDao.observeTags().map { list -> list.map { it.toDomain() } }
 

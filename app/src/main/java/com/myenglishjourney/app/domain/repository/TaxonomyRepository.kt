@@ -10,6 +10,7 @@ import kotlinx.coroutines.flow.Flow
 interface TaxonomyRepository {
     fun observeCategories(): Flow<List<Category>>
     fun observeCategoryCount(): Flow<Int>
+    fun observeCategoryCounts(): Flow<Map<Long, Int>>
     fun observeTags(): Flow<List<Tag>>
     fun observeTagCount(): Flow<Int>
     fun observeTagCounts(): Flow<Map<Long, Int>>

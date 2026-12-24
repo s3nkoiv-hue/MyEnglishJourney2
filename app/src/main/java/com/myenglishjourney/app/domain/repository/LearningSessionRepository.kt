@@ -9,6 +9,7 @@ interface LearningSessionRepository {
     fun observeRecentSessions(limit: Int = 20): Flow<List<LearningSession>>
     fun observeSession(id: Long): Flow<LearningSession?>
     fun observeSessionCount(): Flow<Int>
+    fun observeSessionTimestampsSince(since: Long): Flow<List<Long>>
 
     suspend fun createSession(
         title: String?,

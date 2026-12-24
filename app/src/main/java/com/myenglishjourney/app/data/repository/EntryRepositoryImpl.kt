@@ -39,9 +39,21 @@ class EntryRepositoryImpl(
     override fun observeBookmarkedEntries(): Flow<List<Entry>> =
         entryDao.observeBookmarkedEntries().map { list -> list.map { it.toDomain() } }
 
+    override fun observeEntriesByType(type: EntryType, limit: Int): Flow<List<Entry>> =
+        entryDao.observeEntriesByType(type, limit).map { list -> list.map { it.toDomain() } }
+
+    override fun observeRecentlyViewed(limit: Int): Flow<List<Entry>> =
+        entryDao.observeRecentlyViewed(limit).map { list -> list.map { it.toDomain() } }
+
     override fun observeEntryCount(): Flow<Int> = entryDao.observeEntryCount()
 
     override fun observeBookmarkCount(): Flow<Int> = entryDao.observeBookmarkCount()
+
+    override fun observeTypeCounts(): Flow<Map<EntryType, Int>> =
+        entryDao.observeTypeCounts().map { list -> list.associate { it.entryType to it.count } }
+
+    override fun observeEntryTimestampsSince(since: Long): Flow<List<Long>> =
+        entryDao.observeEntryTimestampsSince(since)
 
     override fun observeReviewStatusCounts(): Flow<Map<ReviewStatus, Int>> =
         entryDao.observeReviewStatusCounts().map { list -> list.associate { it.status to it.count } }
@@ -103,6 +115,10 @@ class EntryRepositoryImpl(
 
     override suspend fun setReviewStatus(entryId: Long, status: ReviewStatus): AppResult<Unit> = runCatchingResult {
         entryDao.setReviewStatus(entryId, status, System.currentTimeMillis())
+    }
+
+    override suspend fun markViewed(entryId: Long): AppResult<Unit> = runCatchingResult {
+        entryDao.markViewed(entryId, System.currentTimeMillis())
     }
 
     override suspend fun deleteEntry(entryId: Long): AppResult<Unit> = runCatchingResult {

@@ -23,6 +23,9 @@ class LearningSessionRepositoryImpl(
 
     override fun observeSessionCount(): Flow<Int> = learningSessionDao.observeSessionCount()
 
+    override fun observeSessionTimestampsSince(since: Long): Flow<List<Long>> =
+        learningSessionDao.observeSessionTimestampsSince(since)
+
     override suspend fun createSession(
         title: String?,
         kind: SessionKind,

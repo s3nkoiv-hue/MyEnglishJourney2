@@ -26,6 +26,9 @@ interface TaxonomyDao {
     @Query("SELECT COUNT(*) FROM categories")
     fun observeCategoryCount(): Flow<Int>
 
+    @Query("SELECT categoryId as id, COUNT(*) as count FROM entries WHERE categoryId IS NOT NULL GROUP BY categoryId")
+    fun observeCategoryCounts(): Flow<List<EntityCount>>
+
     @Insert(onConflict = OnConflictStrategy.ABORT)
     suspend fun insertCategory(category: CategoryEntity): Long
 

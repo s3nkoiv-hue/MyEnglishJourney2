@@ -13,6 +13,7 @@ import com.myenglishjourney.app.data.local.db.entity.EntryTagCrossRef
 import com.myenglishjourney.app.data.local.db.entity.EntryVocabularyEntity
 import com.myenglishjourney.app.data.local.db.entity.ReviewStatusEntity
 import com.myenglishjourney.app.data.local.db.relation.EntryOverview
+import com.myenglishjourney.app.data.local.db.relation.EntryTypeCount
 import com.myenglishjourney.app.data.local.db.relation.EntryWithDetails
 import com.myenglishjourney.app.data.local.db.relation.ReviewStatusCount
 import com.myenglishjourney.app.domain.model.EntryType
@@ -45,6 +46,14 @@ interface EntryDao {
     fun observeFavoriteEntries(): Flow<List<EntryOverview>>
 
     @Transaction
+    @Query("SELECT * FROM entries WHERE entryType = :type ORDER BY updatedAt DESC LIMIT :limit")
+    fun observeEntriesByType(type: EntryType, limit: Int): Flow<List<EntryOverview>>
+
+    @Transaction
+    @Query("SELECT * FROM entries WHERE lastViewedAt IS NOT NULL ORDER BY lastViewedAt DESC LIMIT :limit")
+    fun observeRecentlyViewed(limit: Int): Flow<List<EntryOverview>>
+
+    @Transaction
     @Query("SELECT entries.* FROM entries INNER JOIN bookmarks ON bookmarks.entryId = entries.id ORDER BY bookmarks.createdAt DESC")
     fun observeBookmarkedEntries(): Flow<List<EntryOverview>>
 
@@ -61,6 +70,12 @@ interface EntryDao {
 
     @Query("SELECT COUNT(*) FROM bookmarks")
     fun observeBookmarkCount(): Flow<Int>
+
+    @Query("SELECT entryType, COUNT(*) as count FROM entries GROUP BY entryType")
+    fun observeTypeCounts(): Flow<List<EntryTypeCount>>
+
+    @Query("SELECT createdAt FROM entries WHERE createdAt >= :since")
+    fun observeEntryTimestampsSince(since: Long): Flow<List<Long>>
 
     @Transaction
     @Query("SELECT * FROM entry_relations WHERE fromEntryId = :entryId OR toEntryId = :entryId")
@@ -91,6 +106,9 @@ interface EntryDao {
 
     @Query("UPDATE entries SET isFavorite = :favorite, updatedAt = :updatedAt WHERE id = :entryId")
     suspend fun setFavorite(entryId: Long, favorite: Boolean, updatedAt: Long)
+
+    @Query("UPDATE entries SET lastViewedAt = :viewedAt WHERE id = :entryId")
+    suspend fun markViewed(entryId: Long, viewedAt: Long)
 
     @Query("DELETE FROM entries WHERE id = :entryId")
     suspend fun deleteEntry(entryId: Long)

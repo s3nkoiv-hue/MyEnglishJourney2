@@ -16,8 +16,12 @@ interface EntryRepository {
     fun observeEntriesForSession(sessionId: Long): Flow<List<Entry>>
     fun observeFavoriteEntries(): Flow<List<Entry>>
     fun observeBookmarkedEntries(): Flow<List<Entry>>
+    fun observeEntriesByType(type: EntryType, limit: Int = 20): Flow<List<Entry>>
+    fun observeRecentlyViewed(limit: Int = 10): Flow<List<Entry>>
     fun observeEntryCount(): Flow<Int>
     fun observeBookmarkCount(): Flow<Int>
+    fun observeTypeCounts(): Flow<Map<EntryType, Int>>
+    fun observeEntryTimestampsSince(since: Long): Flow<List<Long>>
     fun observeReviewStatusCounts(): Flow<Map<ReviewStatus, Int>>
     fun searchEntries(query: String): Flow<List<Entry>>
     fun observeEntry(id: Long): Flow<Entry?>
@@ -36,6 +40,7 @@ interface EntryRepository {
     suspend fun setFavorite(entryId: Long, favorite: Boolean): AppResult<Unit>
     suspend fun setBookmarked(entryId: Long, bookmarked: Boolean): AppResult<Unit>
     suspend fun setReviewStatus(entryId: Long, status: ReviewStatus): AppResult<Unit>
+    suspend fun markViewed(entryId: Long): AppResult<Unit>
     suspend fun deleteEntry(entryId: Long): AppResult<Unit>
     suspend fun addRelation(fromEntryId: Long, toEntryId: Long, kind: RelationKind): AppResult<Unit>
     suspend fun removeRelation(relationId: Long): AppResult<Unit>

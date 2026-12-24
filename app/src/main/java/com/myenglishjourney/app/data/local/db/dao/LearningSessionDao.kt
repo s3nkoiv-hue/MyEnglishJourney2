@@ -21,6 +21,9 @@ interface LearningSessionDao {
     @Query("SELECT COUNT(*) FROM learning_sessions")
     fun observeSessionCount(): Flow<Int>
 
+    @Query("SELECT startedAt FROM learning_sessions WHERE startedAt >= :since")
+    fun observeSessionTimestampsSince(since: Long): Flow<List<Long>>
+
     @Insert
     suspend fun insertSession(session: LearningSessionEntity): Long
 
