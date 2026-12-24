@@ -109,6 +109,8 @@
     <string name="entry_bookmark_remove">Remove bookmark</string>
     <string name="entry_review_label">Review status</string>
     <string name="entry_review_hint">Tap to advance the review status</string>
+    <string name="entry_not_found_title">Entry not found</string>
+    <string name="entry_not_found_message">It may have been removed.</string>
 
     <!-- Review statuses -->
     <string name="review_status_new">New</string>
