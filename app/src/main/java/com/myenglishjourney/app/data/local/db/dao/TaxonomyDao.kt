@@ -11,6 +11,7 @@ import com.myenglishjourney.app.data.local.db.entity.CollectionEntity
 import com.myenglishjourney.app.data.local.db.entity.CollectionEntryCrossRef
 import com.myenglishjourney.app.data.local.db.entity.EntryEntity
 import com.myenglishjourney.app.data.local.db.entity.TagEntity
+import com.myenglishjourney.app.data.local.db.relation.EntityCount
 import kotlinx.coroutines.flow.Flow
 
 /** Categories, tags and collections (the library taxonomy). */
@@ -48,6 +49,9 @@ interface TaxonomyDao {
     @Query("DELETE FROM tags WHERE id = :tagId")
     suspend fun deleteTag(tagId: Long)
 
+    @Query("SELECT et.tagId as id, COUNT(*) as count FROM entry_tags et GROUP BY et.tagId")
+    fun observeTagCounts(): Flow<List<EntityCount>>
+
     // ---- Collections ----
 
     @Query("SELECT * FROM collections ORDER BY sortOrder, name")
@@ -67,6 +71,9 @@ interface TaxonomyDao {
 
     @Query("DELETE FROM collection_entries WHERE collectionId = :collectionId AND entryId = :entryId")
     suspend fun deleteCollectionEntry(collectionId: Long, entryId: Long)
+
+    @Query("SELECT ce.collectionId as id, COUNT(*) as count FROM collection_entries ce GROUP BY ce.collectionId")
+    fun observeCollectionCounts(): Flow<List<EntityCount>>
 
     @Transaction
     @Query("SELECT entries.* FROM entries INNER JOIN collection_entries ON collection_entries.entryId = entries.id WHERE collection_entries.collectionId = :collectionId ORDER BY entries.updatedAt DESC")

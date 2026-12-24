@@ -31,10 +31,16 @@ class TaxonomyRepositoryImpl(
 
     override fun observeTagCount(): Flow<Int> = taxonomyDao.observeTagCount()
 
+    override fun observeTagCounts(): Flow<Map<Long, Int>> =
+        taxonomyDao.observeTagCounts().map { list -> list.associate { it.id to it.count } }
+
     override fun observeCollections(): Flow<List<KnowledgeCollection>> =
         taxonomyDao.observeCollections().map { list -> list.map { it.toDomain() } }
 
     override fun observeCollectionCount(): Flow<Int> = taxonomyDao.observeCollectionCount()
+
+    override fun observeCollectionCounts(): Flow<Map<Long, Int>> =
+        taxonomyDao.observeCollectionCounts().map { list -> list.associate { it.id to it.count } }
 
     override fun observeEntriesInCollection(collectionId: Long): Flow<List<Entry>> =
         taxonomyDao.observeEntriesInCollection(collectionId)

@@ -19,6 +19,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
@@ -35,7 +37,8 @@ fun MEJSearchField(
     value: String,
     onValueChange: (String) -> Unit,
     modifier: Modifier = Modifier,
-    placeholder: String = ""
+    placeholder: String = "",
+    focusRequester: FocusRequester? = null
 ) {
     val colorScheme = MaterialTheme.colorScheme
     Surface(
@@ -55,12 +58,20 @@ fun MEJSearchField(
                 modifier = Modifier.size(IconSize.sm)
             )
             Spacer(Modifier.width(Spacing.md))
+            val fieldModifier = if (focusRequester != null) {
+                Modifier
+                    .weight(1f)
+                    .focusRequester(focusRequester)
+                    .padding(vertical = Spacing.md)
+            } else {
+                Modifier
+                    .weight(1f)
+                    .padding(vertical = Spacing.md)
+            }
             BasicTextField(
                 value = value,
                 onValueChange = onValueChange,
-                modifier = Modifier
-                    .weight(1f)
-                    .padding(vertical = Spacing.md),
+                modifier = fieldModifier,
                 textStyle = TextStyle.Default.copy(
                     fontSize = MaterialTheme.typography.bodyLarge.fontSize,
                     color = colorScheme.onSurface

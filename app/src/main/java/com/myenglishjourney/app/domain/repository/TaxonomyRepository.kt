@@ -12,8 +12,10 @@ interface TaxonomyRepository {
     fun observeCategoryCount(): Flow<Int>
     fun observeTags(): Flow<List<Tag>>
     fun observeTagCount(): Flow<Int>
+    fun observeTagCounts(): Flow<Map<Long, Int>>
     fun observeCollections(): Flow<List<KnowledgeCollection>>
     fun observeCollectionCount(): Flow<Int>
+    fun observeCollectionCounts(): Flow<Map<Long, Int>>
     fun observeEntriesInCollection(collectionId: Long): Flow<List<Entry>>
 
     suspend fun createCategory(name: String, description: String?): AppResult<Long>

@@ -24,6 +24,12 @@ class EntryRepositoryImpl(
     override fun observeRecentEntries(limit: Int): Flow<List<Entry>> =
         entryDao.observeRecentEntries(limit).map { list -> list.map { it.toDomain() } }
 
+    override fun observeEntriesInCategory(categoryId: Long): Flow<List<Entry>> =
+        entryDao.observeEntriesInCategory(categoryId).map { list -> list.map { it.toDomain() } }
+
+    override fun observeEntriesWithTag(tagId: Long): Flow<List<Entry>> =
+        entryDao.observeEntriesWithTag(tagId).map { list -> list.map { it.toDomain() } }
+
     override fun observeFavoriteEntries(): Flow<List<Entry>> =
         entryDao.observeFavoriteEntries().map { list -> list.map { it.toDomain() } }
 
