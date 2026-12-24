@@ -41,12 +41,52 @@
     <string name="home_action_add_word">Add word</string>
     <string name="home_action_record">Record session</string>
     <string name="home_action_browse">Browse library</string>
+    <string name="home_action_search">Search</string>
     <string name="home_open_settings">Open settings</string>
+
+    <!-- Home: widget-based dashboard -->
+    <string name="home_customize_dashboard">Customize dashboard</string>
+    <string name="home_edit_banner">Edit mode. Reorder widgets with the arrows and remove them with the cross. Changes are saved automatically.</string>
+    <string name="home_edit_done">Done</string>
+    <string name="home_widget_move_up">Move widget up</string>
+    <string name="home_widget_move_down">Move widget down</string>
+    <string name="home_widget_remove">Remove widget</string>
+    <string name="home_add_widget">Add widgets</string>
+    <string name="home_add_widget_all_added">All widgets are already on your dashboard.</string>
+    <string name="home_widget_streak">Learning streak</string>
+    <string name="home_widget_overview">Learning overview</string>
+    <string name="home_widget_did_you_know">Did you know</string>
+    <string name="home_widget_recently_added">Recently added</string>
+    <string name="home_widget_quick_access">Quick access</string>
+    <string name="home_widget_continue_exploring">Continue exploring</string>
+    <string name="home_widget_activity_calendar">Activity calendar</string>
+    <string name="home_overview_summary">%1$d new entries \u00B7 %2$d min practiced this week</string>
+    <string name="home_fact_open">Open fact</string>
+    <string name="home_fact_empty_title">No facts saved yet</string>
+    <string name="home_fact_empty_message">Save an interesting fact about English and one will show up here at random.</string>
+    <string name="home_fact_add">Add a fact</string>
+    <string name="home_recent_limit">Entries shown</string>
+    <string name="home_calendar_range">Range</string>
+    <string name="home_calendar_month">Month</string>
+    <string name="home_calendar_12_weeks">12 weeks</string>
+    <string name="home_calendar_active_days">%1$d active days</string>
+    <string name="home_calendar_empty_title">No activity yet</string>
+    <string name="home_calendar_empty_message">Days light up when you add entries or record learning sessions.</string>
+    <string name="home_quick_categories">Your categories</string>
+    <string name="home_quick_no_categories">Categories you use will appear here as shortcuts.</string>
+    <string name="home_quick_explore">Explore</string>
+    <string name="home_continue_recent">Pick up where you left off</string>
+    <string name="home_continue_bookmarks">Bookmarked</string>
+    <string name="home_continue_empty_title">Nothing to continue yet</string>
+    <string name="home_continue_empty_message">Entries you open or bookmark will be waiting for you here.</string>
 
     <!-- Stats -->
     <string name="stat_entries">Entries</string>
     <string name="stat_categories">Categories</string>
     <string name="stat_favorites">Favorites</string>
+    <string name="stat_vocabulary">Vocabulary saved</string>
+    <string name="stat_facts">Facts collected</string>
+    <string name="stat_sessions_week">Sessions this week</string>
     <string name="stat_tags">Tags</string>
     <string name="stat_collections">Collections</string>
     <string name="stat_sessions">Sessions</string>
@@ -174,7 +214,7 @@
     <string name="journal_today">Today</string>
     <string name="journal_yesterday">Yesterday</string>
     <string name="journal_day_sessions">%1$d sessions</string>
-    <string name="journal_stats_week">%1$d sessions · %1$d min this week</string>
+    <string name="journal_stats_week">%1$d sessions \u00B7 %1$d min this week</string>
     <string name="journal_calendar_empty">No sessions recorded this month</string>
     <string name="journal_calendar_day">Sessions on this day</string>
     <string name="journal_empty_title">No sessions recorded</string>

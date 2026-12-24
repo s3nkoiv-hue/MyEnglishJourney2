@@ -92,7 +92,8 @@ fun reviewStatusColor(status: ReviewStatus): Color = when (status) {
  * Darkens a fixed hue slightly in light theme so icon and label colors keep
  * readable contrast on light surfaces. In dark theme the hue is used as is.
  */
-@Composableun Color.mejAdaptedForTheme(): Color {
+@Composable
+fun Color.mejAdaptedForTheme(): Color {
     val lightTheme = MaterialTheme.colorScheme.background.luminance() > 0.5f
     return if (lightTheme) lerp(this, Color.Black, 0.30f) else this
 }
@@ -194,16 +195,20 @@ fun ReviewStatusBadge(status: ReviewStatus, modifier: Modifier = Modifier) {
     }
 }
 
-private fun entryMetaLine(entry: Entry): String =
-    listOfNotNull(entry.categoryName, TimeFormat.formatDate(entry.updatedAt))
+private fun entryMetaLine(entry: Entry, date: Long): String =
+    listOfNotNull(entry.categoryName, TimeFormat.formatDate(date))
         .joinToString(" \u00B7 ")
 
-/** Standard entry row used by Home, Library, Search and Journal links. */
+/**
+ * Standard entry row used by Home, Library, Search and Journal links.
+ * [dateTimestamp] overrides the date shown (Home passes createdAt).
+ */
 @Composable
 fun EntryListItem(
     entry: Entry,
     onClick: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    dateTimestamp: Long? = null
 ) {
     Surface(
         onClick = onClick,
@@ -224,7 +229,7 @@ fun EntryListItem(
                 )
                 Spacer(Modifier.height(2.dp))
                 Text(
-                    entryMetaLine(entry),
+                    entryMetaLine(entry, dateTimestamp ?: entry.updatedAt),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
@@ -280,7 +285,7 @@ fun EntryGridCard(
             )
             Spacer(Modifier.height(Spacing.xs))
             Text(
-                entryMetaLine(entry),
+                entryMetaLine(entry, entry.updatedAt),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1,
