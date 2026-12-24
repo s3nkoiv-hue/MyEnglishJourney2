@@ -3,6 +3,7 @@ package com.myenglishjourney.app.core.util
 import androidx.annotation.StringRes
 import com.myenglishjourney.app.R
 import com.myenglishjourney.app.domain.model.EntryType
+import com.myenglishjourney.app.domain.model.ReviewStatus
 import com.myenglishjourney.app.domain.model.SessionKind
 
 @StringRes
@@ -26,4 +27,12 @@ fun SessionKind.labelRes(): Int = when (this) {
     SessionKind.WRITING -> R.string.session_kind_writing
     SessionKind.REVIEW -> R.string.session_kind_review
     SessionKind.OTHER -> R.string.session_kind_other
+}
+
+@StringRes
+fun ReviewStatus.labelRes(): Int = when (this) {
+    ReviewStatus.NEW -> R.string.review_status_new
+    ReviewStatus.LEARNING -> R.string.review_status_learning
+    ReviewStatus.FAMILIAR -> R.string.review_status_familiar
+    ReviewStatus.MASTERED -> R.string.review_status_mastered
 }
