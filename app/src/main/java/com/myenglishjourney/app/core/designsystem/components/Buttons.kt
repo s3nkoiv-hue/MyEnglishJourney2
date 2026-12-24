@@ -1,9 +1,6 @@
 package com.myenglishjourney.app.core.designsystem.components
 
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
@@ -18,7 +15,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 
 enum class MEJButtonVariant { FILLED, TONAL, OUTLINED, TEXT }
 
-/** Unified button with consistent typography and shape. */
+/** Unified button with consistent typography. */
 @Composable
 fun MEJButton(
     text: String,
@@ -54,5 +51,3 @@ fun MEJIconButton(
         Icon(icon, contentDescription = contentDescription)
     }
 }
-
-private val sampleIcon = Icons.Outlined.Add // referenced to keep icon import when unused in this file
