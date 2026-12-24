@@ -8,6 +8,7 @@ import com.myenglishjourney.app.data.local.db.entity.EntryRelationEntity
 import com.myenglishjourney.app.data.mapper.toDomain
 import com.myenglishjourney.app.data.mapper.toEntity
 import com.myenglishjourney.app.domain.model.Entry
+import com.myenglishjourney.app.domain.model.EntryRelation
 import com.myenglishjourney.app.domain.model.EntryType
 import com.myenglishjourney.app.domain.model.RelationKind
 import com.myenglishjourney.app.domain.model.ReviewStatus
@@ -33,13 +34,16 @@ class EntryRepositoryImpl(
 
     override fun observeBookmarkCount(): Flow<Int> = entryDao.observeBookmarkCount()
 
+    override fun observeReviewStatusCounts(): Flow<Map<ReviewStatus, Int>> =
+        entryDao.observeReviewStatusCounts().map { list -> list.associate { it.status to it.count } }
+
     override fun searchEntries(query: String): Flow<List<Entry>> =
         entryDao.searchEntries(escapeLike(query)).map { list -> list.map { it.toDomain() } }
 
     override fun observeEntry(id: Long): Flow<Entry?> =
         entryDao.observeEntryWithDetails(id).map { it?.toDomain() }
 
-    override fun observeRelations(entryId: Long): Flow<List<com.myenglishjourney.app.domain.model.EntryRelation>> =
+    override fun observeRelations(entryId: Long): Flow<List<EntryRelation>> =
         entryDao.observeRelations(entryId).map { list -> list.map { it.toDomain() } }
 
     override suspend fun createEntry(

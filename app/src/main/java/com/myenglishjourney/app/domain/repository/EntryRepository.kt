@@ -15,6 +15,7 @@ interface EntryRepository {
     fun observeBookmarkedEntries(): Flow<List<Entry>>
     fun observeEntryCount(): Flow<Int>
     fun observeBookmarkCount(): Flow<Int>
+    fun observeReviewStatusCounts(): Flow<Map<ReviewStatus, Int>>
     fun searchEntries(query: String): Flow<List<Entry>>
     fun observeEntry(id: Long): Flow<Entry?>
     fun observeRelations(entryId: Long): Flow<List<EntryRelation>>

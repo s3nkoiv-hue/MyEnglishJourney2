@@ -4,10 +4,13 @@ import com.myenglishjourney.app.core.util.AppResult
 import com.myenglishjourney.app.core.util.runCatchingResult
 import com.myenglishjourney.app.data.local.db.dao.TaxonomyDao
 import com.myenglishjourney.app.data.local.db.entity.CategoryEntity
+import com.myenglishjourney.app.data.local.db.entity.CollectionEntity
 import com.myenglishjourney.app.data.local.db.entity.CollectionEntryCrossRef
 import com.myenglishjourney.app.data.local.db.entity.TagEntity
 import com.myenglishjourney.app.data.mapper.toDomain
+import com.myenglishjourney.app.data.mapper.toDomainEntry
 import com.myenglishjourney.app.domain.model.Category
+import com.myenglishjourney.app.domain.model.Entry
 import com.myenglishjourney.app.domain.model.KnowledgeCollection
 import com.myenglishjourney.app.domain.model.Tag
 import com.myenglishjourney.app.domain.repository.TaxonomyRepository
@@ -33,6 +36,10 @@ class TaxonomyRepositoryImpl(
 
     override fun observeCollectionCount(): Flow<Int> = taxonomyDao.observeCollectionCount()
 
+    override fun observeEntriesInCollection(collectionId: Long): Flow<List<Entry>> =
+        taxonomyDao.observeEntriesInCollection(collectionId)
+            .map { list -> list.map { it.toDomainEntry() } }
+
     override suspend fun createCategory(name: String, description: String?): AppResult<Long> = runCatchingResult {
         val now = System.currentTimeMillis()
         taxonomyDao.insertCategory(
@@ -56,7 +63,7 @@ class TaxonomyRepositoryImpl(
     override suspend fun createCollection(name: String, description: String?): AppResult<Long> = runCatchingResult {
         val now = System.currentTimeMillis()
         taxonomyDao.insertCollection(
-            com.myenglishjourney.app.data.local.db.entity.CollectionEntity(
+            CollectionEntity(
                 name = name.trim(),
                 description = description?.trim(),
                 createdAt = now,

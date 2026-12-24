@@ -3,6 +3,7 @@ package com.myenglishjourney.app.data.mapper
 import com.myenglishjourney.app.data.local.db.entity.CategoryEntity
 import com.myenglishjourney.app.data.local.db.entity.CollectionEntity
 import com.myenglishjourney.app.data.local.db.entity.DictionaryCacheEntity
+import com.myenglishjourney.app.data.local.db.entity.EntryEntity
 import com.myenglishjourney.app.data.local.db.entity.EntryRelationEntity
 import com.myenglishjourney.app.data.local.db.entity.EntryVocabularyEntity
 import com.myenglishjourney.app.data.local.db.entity.LearningSessionEntity
@@ -35,6 +36,19 @@ fun EntryOverview.toDomain(): Entry = Entry(
     isFavorite = entry.isFavorite,
     createdAt = entry.createdAt,
     updatedAt = entry.updatedAt
+)
+
+/** Bare entry projection used for collection contents (no category join). */
+fun EntryEntity.toDomainEntry(): Entry = Entry(
+    id = id,
+    title = title,
+    type = entryType,
+    categoryId = categoryId,
+    notes = notes,
+    sourceUrl = sourceUrl,
+    isFavorite = isFavorite,
+    createdAt = createdAt,
+    updatedAt = updatedAt
 )
 
 fun EntryWithDetails.toDomain(): Entry = Entry(

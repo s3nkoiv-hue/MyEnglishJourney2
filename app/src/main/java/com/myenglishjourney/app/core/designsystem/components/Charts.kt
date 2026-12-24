@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -29,8 +30,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.myenglishjourney.app.core.designsystem.LocalAnimationsEnabled
 import com.myenglishjourney.app.core.designsystem.Spacing
-import java.lang.Float.min
-import kotlin.math.min as minFloat
+import kotlin.math.min
 
 /** One slice of the donut chart. */
 data class DonutSegment(val color: Color, val value: Float)
@@ -123,7 +123,7 @@ fun MEJDonutChart(
         Canvas(Modifier.fillMaxSize()) {
             if (total <= 0f) return@Canvas
             val strokePx = strokeWidth.toPx()
-            val diameter = minFloat(size.width, size.height) - strokePx
+            val diameter = min(size.width, size.height) - strokePx
             val topLeft = Offset((size.width - diameter) / 2f, (size.height - diameter) / 2f)
             val arcSize = Size(diameter, diameter)
             val gapDegrees = 3f

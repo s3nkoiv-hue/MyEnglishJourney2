@@ -14,6 +14,7 @@ import com.myenglishjourney.app.data.local.db.entity.EntryVocabularyEntity
 import com.myenglishjourney.app.data.local.db.entity.ReviewStatusEntity
 import com.myenglishjourney.app.data.local.db.relation.EntryOverview
 import com.myenglishjourney.app.data.local.db.relation.EntryWithDetails
+import com.myenglishjourney.app.data.local.db.relation.ReviewStatusCount
 import com.myenglishjourney.app.domain.model.EntryType
 import com.myenglishjourney.app.domain.model.RelationKind
 import kotlinx.coroutines.flow.Flow
@@ -52,6 +53,9 @@ interface EntryDao {
     @Transaction
     @Query("SELECT * FROM entry_relations WHERE fromEntryId = :entryId OR toEntryId = :entryId")
     fun observeRelations(entryId: Long): Flow<List<EntryRelationEntity>>
+
+    @Query("SELECT status, COUNT(*) as count FROM review_status GROUP BY status")
+    fun observeReviewStatusCounts(): Flow<List<ReviewStatusCount>>
 
     // ---- Writes ----
 

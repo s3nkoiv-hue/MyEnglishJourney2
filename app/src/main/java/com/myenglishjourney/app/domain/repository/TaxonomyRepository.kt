@@ -2,6 +2,7 @@ package com.myenglishjourney.app.domain.repository
 
 import com.myenglishjourney.app.core.util.AppResult
 import com.myenglishjourney.app.domain.model.Category
+import com.myenglishjourney.app.domain.model.Entry
 import com.myenglishjourney.app.domain.model.KnowledgeCollection
 import com.myenglishjourney.app.domain.model.Tag
 import kotlinx.coroutines.flow.Flow
@@ -13,6 +14,7 @@ interface TaxonomyRepository {
     fun observeTagCount(): Flow<Int>
     fun observeCollections(): Flow<List<KnowledgeCollection>>
     fun observeCollectionCount(): Flow<Int>
+    fun observeEntriesInCollection(collectionId: Long): Flow<List<Entry>>
 
     suspend fun createCategory(name: String, description: String?): AppResult<Long>
     suspend fun deleteCategory(categoryId: Long): AppResult<Unit>
