@@ -30,6 +30,9 @@ class EntryRepositoryImpl(
     override fun observeEntriesWithTag(tagId: Long): Flow<List<Entry>> =
         entryDao.observeEntriesWithTag(tagId).map { list -> list.map { it.toDomain() } }
 
+    override fun observeEntriesForSession(sessionId: Long): Flow<List<Entry>> =
+        entryDao.observeEntriesForSession(sessionId).map { list -> list.map { it.toDomain() } }
+
     override fun observeFavoriteEntries(): Flow<List<Entry>> =
         entryDao.observeFavoriteEntries().map { list -> list.map { it.toDomain() } }
 

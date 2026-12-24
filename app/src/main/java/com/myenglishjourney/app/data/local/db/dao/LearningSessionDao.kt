@@ -15,6 +15,9 @@ interface LearningSessionDao {
     @Query("SELECT * FROM learning_sessions ORDER BY startedAt DESC LIMIT :limit")
     fun observeRecentSessions(limit: Int): Flow<List<LearningSessionEntity>>
 
+    @Query("SELECT * FROM learning_sessions WHERE id = :sessionId")
+    fun observeSession(sessionId: Long): Flow<LearningSessionEntity?>
+
     @Query("SELECT COUNT(*) FROM learning_sessions")
     fun observeSessionCount(): Flow<Int>
 

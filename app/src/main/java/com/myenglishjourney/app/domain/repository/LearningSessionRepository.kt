@@ -7,6 +7,7 @@ import kotlinx.coroutines.flow.Flow
 
 interface LearningSessionRepository {
     fun observeRecentSessions(limit: Int = 20): Flow<List<LearningSession>>
+    fun observeSession(id: Long): Flow<LearningSession?>
     fun observeSessionCount(): Flow<Int>
 
     suspend fun createSession(

@@ -37,6 +37,10 @@ interface EntryDao {
     fun observeEntriesWithTag(tagId: Long): Flow<List<EntryOverview>>
 
     @Transaction
+    @Query("SELECT entries.* FROM entries INNER JOIN session_entries ON session_entries.entryId = entries.id WHERE session_entries.sessionId = :sessionId ORDER BY entries.updatedAt DESC")
+    fun observeEntriesForSession(sessionId: Long): Flow<List<EntryOverview>>
+
+    @Transaction
     @Query("SELECT * FROM entries WHERE isFavorite = 1 ORDER BY updatedAt DESC")
     fun observeFavoriteEntries(): Flow<List<EntryOverview>>
 

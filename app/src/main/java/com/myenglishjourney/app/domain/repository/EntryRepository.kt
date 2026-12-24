@@ -13,6 +13,7 @@ interface EntryRepository {
     fun observeRecentEntries(limit: Int = 10): Flow<List<Entry>>
     fun observeEntriesInCategory(categoryId: Long): Flow<List<Entry>>
     fun observeEntriesWithTag(tagId: Long): Flow<List<Entry>>
+    fun observeEntriesForSession(sessionId: Long): Flow<List<Entry>>
     fun observeFavoriteEntries(): Flow<List<Entry>>
     fun observeBookmarkedEntries(): Flow<List<Entry>>
     fun observeEntryCount(): Flow<Int>

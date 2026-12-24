@@ -18,6 +18,9 @@ class LearningSessionRepositoryImpl(
     override fun observeRecentSessions(limit: Int): Flow<List<LearningSession>> =
         learningSessionDao.observeRecentSessions(limit).map { list -> list.map { it.toDomain() } }
 
+    override fun observeSession(id: Long): Flow<LearningSession?> =
+        learningSessionDao.observeSession(id).map { it?.toDomain() }
+
     override fun observeSessionCount(): Flow<Int> = learningSessionDao.observeSessionCount()
 
     override suspend fun createSession(
