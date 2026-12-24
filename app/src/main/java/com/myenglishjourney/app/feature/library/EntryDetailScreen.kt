@@ -84,6 +84,8 @@ class EntryDetailViewModel(
     val uiState: StateFlow<EntryDetailUiState> = _uiState.asStateFlow()
 
     init {
+        // Feeds the Home "Continue exploring" widget: a real lastViewedAt stamp.
+        viewModelScope.launch { entryRepository.markViewed(entryId) }
         viewModelScope.launch {
             try {
                 combine(
