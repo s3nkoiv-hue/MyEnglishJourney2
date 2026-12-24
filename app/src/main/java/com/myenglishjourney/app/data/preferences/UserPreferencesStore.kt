@@ -1,0 +1,80 @@
+package com.myenglishjourney.app.data.preferences
+
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.booleanPreferencesKey
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.emptyPreferences
+import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.preferencesDataStore
+import android.content.Context
+import com.myenglishjourney.app.domain.model.LibraryLayout
+import com.myenglishjourney.app.domain.model.ThemeMode
+import com.myenglishjourney.app.domain.model.UserPreferences
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
+import java.io.IOException
+
+/** Single DataStore instance for the app. */
+val Context.mejDataStore: DataStore<Preferences> by preferencesDataStore(name = "user_preferences")
+
+/**
+ * Persistent application preferences (appearance, motion, display choices).
+ * Deliberately kept out of the Room database: content and config have different
+ * lifecycles.
+ */
+class UserPreferencesStore(private val dataStore: DataStore<Preferences>) {
+
+    val preferences: Flow<UserPreferences> = dataStore.data
+        .catch { if (it is IOException) emit(emptyPreferences()) else throw it }
+        .map { prefs ->
+            UserPreferences(
+                themeMode = ThemeMode.entries.firstOrNull { it.name == prefs[KEY_THEME_MODE] }
+                    ?: UserPreferences.DEFAULT.themeMode,
+                accentKey = prefs[KEY_ACCENT] ?: UserPreferences.DEFAULT.accentKey,
+                useDynamicColor = prefs[KEY_DYNAMIC_COLOR] ?: UserPreferences.DEFAULT.useDynamicColor,
+                animationsEnabled = prefs[KEY_ANIMATIONS] ?: UserPreferences.DEFAULT.animationsEnabled,
+                libraryLayout = LibraryLayout.entries.firstOrNull { it.name == prefs[KEY_LIBRARY_LAYOUT] }
+                    ?: UserPreferences.DEFAULT.libraryLayout
+            )
+        }
+
+    suspend fun setThemeMode(mode: ThemeMode) {
+        dataStore.edit { it[KEY_THEME_MODE] = mode.name }
+    }
+
+    suspend fun setAccentKey(key: String) {
+        dataStore.edit { it[KEY_ACCENT] = key }
+    }
+
+    suspend fun setUseDynamicColor(enabled: Boolean) {
+        dataStore.edit { it[KEY_DYNAMIC_COLOR] = enabled }
+    }
+
+    suspend fun setAnimationsEnabled(enabled: Boolean) {
+        dataStore.edit { it[KEY_ANIMATIONS] = enabled }
+    }
+
+    suspend fun setLibraryLayout(layout: LibraryLayout) {
+        dataStore.edit { it[KEY_LIBRARY_LAYOUT] = layout.name }
+    }
+
+    /** Debug seeding flag (never used in release builds). */
+    suspend fun isDebugSeedComplete(): Boolean =
+        dataStore.data.first()[KEY_DEBUG_SEED] ?: false
+
+    suspend fun markDebugSeedComplete() {
+        dataStore.edit { it[KEY_DEBUG_SEED] = true }
+    }
+
+    private companion object {
+        val KEY_THEME_MODE = stringPreferencesKey("theme_mode")
+        val KEY_ACCENT = stringPreferencesKey("accent_key")
+        val KEY_DYNAMIC_COLOR = booleanPreferencesKey("dynamic_color")
+        val KEY_ANIMATIONS = booleanPreferencesKey("animations_enabled")
+        val KEY_LIBRARY_LAYOUT = stringPreferencesKey("library_layout")
+        val KEY_DEBUG_SEED = booleanPreferencesKey("debug_seed_complete")
+    }
+}
